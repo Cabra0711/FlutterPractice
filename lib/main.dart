@@ -1,18 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-void main() {
-  runApp(const MainApp());
+part 'main.g.dart';
+
+
+@riverpod
+String helloWorld(Ref ref) {
+  return 'Hello world';
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+void main() {
+  runApp(
+    ProviderScope(
+      child: MyApp(),
+    ),
+  );
+}
 
+
+class MyApp extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String value = ref.watch(helloWorldProvider);
+
+    return MaterialApp(
       home: Scaffold(
+        appBar: AppBar(title: const Text('Example')),
         body: Center(
-          child: Text('Hello World!'),
+          child: Text(value),
         ),
       ),
     );
